@@ -14,6 +14,8 @@ active_camera = "camera_25mm"
 is_cameras_list = False
 # state of settings dropdown
 is_settings_list = False
+# determines state of recording button
+is_recording = False
 
 # create style
 # styles: alt, default, classic, clam
@@ -28,11 +30,21 @@ style.configure(
     height=50
 )
 
+
 style.configure(
     "DeviceView.TFrame",
     background="#f2f2f2",  # White background
     height=500,
     width=1085
+)
+
+style.configure(
+    "BlenderRecord.TFrame",
+    background="#f2f2f2",  # White background
+    height=500,
+    width=1085,
+    highlightbackground="red",
+    highlightthickness=5
 )
 
 style.configure(
@@ -146,6 +158,17 @@ def ToggleSettingsList():
     else:
         frame_settings.place_forget()
 
+def ToggleRecording():
+    global is_recording
+    is_recording = not is_recording
+    if is_recording:
+        print("Recording...")
+        recording_label.place(x=505, y=400)
+    else:
+        print("no Recording...")
+        recording_label.place_forget()
+
+
 # END BLENDER VIEW FUNCTIONS
 
 # images for blender buttons
@@ -159,7 +182,7 @@ camera_button = tk.Button(frame_blender, image=camera_img, command=ToggleCameraL
 
 record = Image.open("disc.png")
 record_img = ImageTk.PhotoImage(record)
-record_button = tk.Button(frame_blender, image=record_img)
+record_button = tk.Button(frame_blender, image=record_img, command=ToggleRecording)
 
 settings = Image.open("cog.png")
 settings_img = ImageTk.PhotoImage(settings)
@@ -193,6 +216,9 @@ camera_option_3 = tk.Button(frame_cameras, text="camera_35mm", command=lambda: C
 
 zoom_slider = tk.Scale(frame_zoom, from_=0, to=100, orient="horizontal", length=200)
 motion_slider = tk.Scale(frame_motion, from_=0, to=100, orient="horizontal", length=200)
+
+recording_label = tk.Label(frame_blender, text="Recording", foreground="red", background="white", font=("Arial", 12))
+
 
 # BLENDER VIEW PACK START
 bg_label.place(x=0, y=0, relwidth=1, relheight=1)
